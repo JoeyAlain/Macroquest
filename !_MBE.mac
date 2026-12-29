@@ -139,7 +139,7 @@ Sub Main
 		/if (${Me.Name.Equal[Sakred]}) {
 			|/call DoAutoSkills
 		}
-		/if (${Me.Name.Equal[Kandle]}) {
+		/if (${Me.Name.Equal[Mithrune]}) {
 			|/call DoAutoSkills
 		}
 		|/if (${Me.Name.Equal[Myst]}) {
