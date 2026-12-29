@@ -1,0 +1,154 @@
+|**
+
+--------------------------------------------------
+ABOUT
+--------------------------------------------------
+MyBoxEngine
+Single core macro thread, runs everything.
+Created by: Joey Alain
+Source: https://github.com/JoeyAlain/eq_perky.git
+This version specifically used on the EQ EMU "EQ Perky" server.
+
+--------------------------------------------------
+LOGGING
+--------------------------------------------------
+Logging available by using the following function call. This leverages Lua to interface with file system i/o.
+--> /call Log False "[MBE] Starting MyBoxEngine for EQ - Perky | ${MBE_VERSION}" <<,
+Where [Log] is the function name in Utils.inc, and [False] disables echo for the log call. Set to True to also echo to MQ window.
+
+--------------------------------------------------
+NOTES
+--------------------------------------------------
+${Me.CombatState} can have the following values: COMBAT,COOLDOWN,ACTIVE(REST)
+${NetBots[].CombatState} can have the following values: 0(COMBAT),1,2(COOLDOWN),3(REST)
+|To WRITE to an ini file -> /ini "ini filename" "keyname" "valuename" "value"
+|To READ from an ini file ->
+	| ${Ini[sample.ini,KeyOne,value1]} returns foo
+	| ${Ini[sample.ini,KeyOne] returns value1|value2||
+	| ${Ini[sample.ini] returns KeyOne|KeyTwo|||
+
+--------------------------------------------------
+TO DO
+--------------------------------------------------
+- 2026 STUFF
+- /autosell.compact should rewrite the .ini file, removing empty lines.
+
+
+- OLDER STUFF
+- Banner message and startup/set up shouldn't have hardcoded values. Set those somewhere else in a config file or here somewhere.
+And include instructions here on how to get going if you swap servers. It always takes a lot of time to get going again on a new
+server.
+- I rebuilt how our character config files work, but didn't reprogram how I handle and parse upshits etc. So right now those don't work.
+
+
+**|
+
+| ------------------------------------------------
+| GLOBAL EVENTS
+| ------------------------------------------------
+|#Event ShieldBashSwap			"[MQ2] >Bash"
+#Event Follow					"<#0#> #*# follow #1#"
+#Event AssistMe					"<#0#> #*# [#1#] assist on #2#"
+#Event StopAssist				"#*# fellowship, '#0# calls off the attack.'"
+#Event BackOff					"#*# fellowship, '#0# becks to everyone.'"
+#Event UpdateMeleeStick			"<#0#> #*# update stick to [#1#]"
+|#Event CastThis				"#0# holds up his #1#."
+|#Event Dismount				"#0# calms his steed."
+|#Event ToggleJunkBuffs			"#0# #1# whistling a familiar tune."
+|#Event BuffRequest				"#0# tells you,#*#'BR #1# on #2#'"
+|#Event MezTarget				"#0# tells you,#*#'Mez #1# (#2#)'"
+|#Event DoAuras					"#*#fellowship#*#'Auras'"
+|#Event DoBuffs					"#*#fellowship#*#'Buffs'"
+|#Event RunForward				"#0# tells the fellowship,#*#'Run Forward'"
+|#Event DoSit					"<#0#> #*# Sit"
+|#Event DoStand					"<#0#> #*# Stand"
+|#Event DoLesson				"#*#fellowship,#*#'Lesson'"
+|#Event DoBurn					"#0# tells the fellowship,#*#'Burn'"
+|#Event Debuff					"<#0#> #*# [#1# Debuff] on #2# (#3#)"
+|#Event ChatTrigger_Help		"#0# tells you,#*#'help'"
+|#Event ChatTrigger_Buffs		"#0# tells you,#*#'buffs'"
+|#Event ChatTrigger_BuffMe		"#0# tells you,#*#'buff me'"
+|#Event ChatTrigger_Ports		"#0# tells you,#*#'ports'"
+|#Event ChatTrigger_PortMe		"#0# tells you,#*#'port me (#1#)'"
+
+| ------------------------------------------------
+| Includes
+| ------------------------------------------------
+#include MBE\Includes\Assist.inc
+#include MBE\Includes\Buffing.inc
+#include MBE\Includes\Casting.inc
+#include MBE\Includes\Healing.inc
+#include MBE\Includes\MedAndMem.inc
+#include MBE\Includes\Movement.inc
+#include MBE\Includes\Other.inc
+#include MBE\Includes\Pets.inc
+#include MBE\Includes\Practice.inc
+#include MBE\Includes\Setup.inc
+#include MBE\Includes\Shits.inc
+#include MBE\Includes\Utils.inc
+|#include MBE\Includes\AutoSell.inc
+#include MBE\Includes\AutoSkills.inc
+
+|----------------------------
+Sub Main
+|----------------------------
+	| clear mq2window
+	/mqclear
+	
+	| Quelch MQ2Lua Messages
+	/lua conf squelchStatus true
+
+	/call InitializeVars
+	/call ShowStartBanner
+	/call LoadEQBC
+	/call LoadNetbots
+	/call LoadCharacterConfigs
+	/call LoadDefaultPluginSettings
+	|/call LoadDefaultPluginSettings_mq2otd
+	/call LoadAliases
+	|/melee load
+	/echo
+
+	/echo ===================================
+	/echo MBE Misc Options
+	/echo ===================================
+	/call AdjustCaptionsAndColors
+	/hidec all
+	/hidec looted
+	|/call MemSpells
+	|/call GetBuffProxies | sets -> ${buffProxies[]}
+	/echo MBE Load Complete
+	/echo
+
+	| Load Plugins
+	|/call AutoSell_Load_Plugin
+
+	|main listening thread
+	/doevents flush
+	:Mainloop
+		
+		|Global Routines
+		/doevents
+		|/call DoUpShits
+		|/call WriteMyBuffs
+		|/call CheckMaintenanceBuffs
+		|/call DoJunkBuffs
+		
+		|Character specific routines
+		|Mithrune
+		/if (${Me.Name.Equal[Sakred]}) {
+			|/call DoAutoSkills
+		}
+		/if (${Me.Name.Equal[Kandle]}) {
+			|/call DoAutoSkills
+		}
+		|/if (${Me.Name.Equal[Myst]}) {
+		|	|/call DoAutoSkills
+		|}				
+		|Whitefall
+		|/if (${Me.Name.Equal[Whitefall]}) {
+
+		|}	
+
+	/goto :Mainloop
+/return

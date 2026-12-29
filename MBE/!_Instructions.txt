@@ -1,0 +1,8 @@
+======================================
+MBE - MyBoxEngine - Usage Instructions
+======================================
+
+1. Place the MBE folder in the Macros folder within your MQ installation.
+2. Place the !_MBE.mac file directly inside the Macros folder within your MQ installation.
+3. Running the !_MBE.mac file, will generate and update the necessary files within the other folders.
+4. Use VSCode to edit the .ini files as necessary.
