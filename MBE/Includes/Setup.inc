@@ -280,6 +280,7 @@ Sub InitializeVars
 	/declare intTempTargetID			int		outer	0		|used for temporary targeting
 	/declare intAxeCount				int		outer	0		|used for zerker axe summoning
 	/declare junkBuffToggle				bool	outer	false 	|junk buff maintenance toggle
+	/declare myTargetID					int		outer	0		|misc targeting variable
 	
 	|Debugging
 	/declare boolDebugging				bool	outer	false
