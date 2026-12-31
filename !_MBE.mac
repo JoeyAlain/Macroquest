@@ -135,6 +135,7 @@ Sub Main
 		|/call WriteMyBuffs
 		|/call CheckMaintenanceBuffs
 		|/call DoJunkBuffs
+		/call DoTradeskillRoutines
 		
 		|Character specific routines
 		|Mithrune

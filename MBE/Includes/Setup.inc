@@ -301,4 +301,7 @@ Sub InitializeVars
 	/declare intIndexBreak[9] 			int		outer	0
 	/declare strIndexPart[9] 			string	outer	0		|used in IndexThisString,BuildTargetArray
 
+	|Tradeskilling
+	/declare doAutoCombine				bool	outer	false
+
 /return
