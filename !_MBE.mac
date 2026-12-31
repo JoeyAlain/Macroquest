@@ -87,6 +87,7 @@ server.
 #include MBE\Includes\Utils.inc
 |#include MBE\Includes\AutoSell.inc
 #include MBE\Includes\AutoSkills.inc
+#include MBE\Includes\Tradeskills.inc
 
 |----------------------------
 Sub Main
