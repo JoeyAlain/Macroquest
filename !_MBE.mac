@@ -137,7 +137,7 @@ Sub Main
 		|Character specific routines
 		|Mithrune
 		/if (${Me.Name.Equal[Sakred]}) {
-			|/call DoAutoSkills
+			/call DoAutoSkills
 		}
 		/if (${Me.Name.Equal[Mithrune]}) {
 			|/call DoAutoSkills

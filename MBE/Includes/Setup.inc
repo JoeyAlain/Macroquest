@@ -281,6 +281,8 @@ Sub InitializeVars
 	/declare intAxeCount				int		outer	0		|used for zerker axe summoning
 	/declare junkBuffToggle				bool	outer	false 	|junk buff maintenance toggle
 	/declare myTargetID					int		outer	0		|misc targeting variable
+	/declare warComboSelect				string	outer	"IronSpark-ShieldBreaker"		|Warrior combo selection
+	/declare warComboNextAction			string	outer	""		|Warrior combo tracking
 	
 	|Debugging
 	/declare boolDebugging				bool	outer	false
@@ -298,5 +300,5 @@ Sub InitializeVars
 	/declare intIndexSegments			int		outer	""
 	/declare intIndexBreak[9] 			int		outer	0
 	/declare strIndexPart[9] 			string	outer	0		|used in IndexThisString,BuildTargetArray
-	
+
 /return
