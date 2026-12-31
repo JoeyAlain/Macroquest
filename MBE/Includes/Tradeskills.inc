@@ -10,9 +10,6 @@ Sub DoTradeskillRoutines
 |----------------------------
 Sub AutoCombine
 |----------------------------
-    #Event MissingItem "#*#You are missing#*#"
-    #Event NoSpace "#*#There was no place to put that#*#"
-    #Event WrongContainer "#*#You cannot combine these items in this container type!#*#"
     /if (${Cursor.ID}) /autoinventory
     /delay 2
     /nomodkey /notify TradeskillWnd CombineButton leftmouseup

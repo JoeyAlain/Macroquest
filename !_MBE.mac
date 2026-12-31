@@ -71,6 +71,13 @@ server.
 |#Event ChatTrigger_PortMe		"#0# tells you,#*#'port me (#1#)'"
 
 | ------------------------------------------------
+| TRADESKILL EVENTS
+| ------------------------------------------------
+#Event MissingItem 				"#*#You are missing#*#"
+#Event NoSpace 					"#*#There was no place to put that#*#"
+#Event WrongContainer 			"#*#You cannot combine these items in this container type!#*#"
+
+| ------------------------------------------------
 | Includes
 | ------------------------------------------------
 #include MBE\Includes\Assist.inc
