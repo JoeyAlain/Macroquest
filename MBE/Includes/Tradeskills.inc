@@ -21,17 +21,17 @@ Sub AutoCombine
 Sub Event_MissingItem
 |----------------------------
     /echo Out of components. Stopping macro.
-    /endmacro
+    /varset doAutoCombine false
 /return
 |----------------------------
 Sub Event_NoSpace
 |----------------------------
     /echo Inventory is full. Stopping macro.
-    /endmacro
+    /varset doAutoCombine false
 /return
 |----------------------------
 Sub Event_WrongContainer
 |----------------------------
     /echo Wrong container selected. Stopping macro.
-    /endmacro
+    /varset doAutoCombine false
 /return
