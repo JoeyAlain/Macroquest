@@ -28,8 +28,6 @@ Sub DoAutoSkills
 			| Kick
 			|/call DoAction_Kick
 		}
-	} else /if (!${Me.Combat}) {
-		/call ResetWarCombo_IronSpark_ShieldBreaker
 	}
 	/if (${Me.Name.Equal[Sakred]} && ${Me.Class.ShortName.Equal[NEC]}) {
 		| combat check
@@ -58,14 +56,19 @@ Sub DoAutoSkills
 	}
 /return
 |----------------------------
+Sub InitWarCombo_IronSpark_ShieldBreaker
+|---------------------------
+	/varset warComboNextAction bash
+/return
+|----------------------------
 Sub DoWarCombo_IronSpark_ShieldBreaker
 |---------------------------
-	/if (${warComboNextAction.Equal[bash]}) {
+	/if (${warComboNextAction.Equal[bash]} && ${Me.AbilityReady[bash]}) {
 		/call DoAction_Bash
 		/varset warComboNextAction kick
 		/echo next action kick
 	}
-	/if (${warComboNextAction.Equal[kick]}) {
+	/if (${warComboNextAction.Equal[kick]} && ${Me.AbilityReady[kick]}) {
 		/call DoAction_Kick
 		/varset warComboNextAction bash
 		/echo next action bash
@@ -75,7 +78,6 @@ Sub DoWarCombo_IronSpark_ShieldBreaker
 Sub ResetWarCombo_IronSpark_ShieldBreaker
 |---------------------------
 	/varset warComboNextAction bash
-	/echo resetting to bash
 /return
 |----------------------------
 Sub DoAction_Bash

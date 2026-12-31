@@ -40,7 +40,6 @@ And include instructions here on how to get going if you swap servers. It always
 server.
 - I rebuilt how our character config files work, but didn't reprogram how I handle and parse upshits etc. So right now those don't work.
 
-
 **|
 
 | ------------------------------------------------
@@ -123,6 +122,9 @@ Sub Main
 	| Load Plugins
 	|/call AutoSell_Load_Plugin
 
+	| Initializes combos
+	/call InitWarCombo_IronSpark_ShieldBreaker
+
 	|main listening thread
 	/doevents flush
 	:Mainloop
@@ -137,7 +139,11 @@ Sub Main
 		|Character specific routines
 		|Mithrune
 		/if (${Me.Name.Equal[Sakred]}) {
-			/call DoAutoSkills
+			/if (${Me.Combat}) {
+				/call DoAutoSkills
+			} else {
+				/call ResetWarCombo_IronSpark_ShieldBreaker
+			}
 		}
 		/if (${Me.Name.Equal[Mithrune]}) {
 			|/call DoAutoSkills
