@@ -120,7 +120,8 @@ Sub LoadDefaultPluginSettings_mq2otd
 	|/plugin mq2otd unload
 	|/plugin mq2otd
 	/otd on
-	/otd moveto 1305 880
+	|/otd moveto 1305 880
+	/otd moveto 1265 900 | for eq perky server.
 /return
 |----------------------------
 Sub LoadAliases
