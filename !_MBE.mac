@@ -157,6 +157,9 @@ Sub Main
 		/if (${Me.Name.Equal[Mithrune]}) {
 			|/call DoAutoSkills
 		}
+		/if (${Me.Name.Equal[Greystone]}) {
+			|/call DoAutoSkills
+		}		
 		|/if (${Me.Name.Equal[Myst]}) {
 		|	|/call DoAutoSkills
 		|}				
