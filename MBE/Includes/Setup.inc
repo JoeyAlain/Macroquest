@@ -117,8 +117,8 @@ Sub LoadDefaultPluginSettings_mq2otd
 |----------------------------
 	| MQ2otd
 	/echo Configuring plugin mq2otd
-	/plugin mq2otd unload
-	/plugin mq2otd
+	|/plugin mq2otd unload
+	|/plugin mq2otd
 	/otd on
 	/otd moveto 1305 880
 /return

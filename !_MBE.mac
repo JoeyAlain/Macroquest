@@ -111,7 +111,7 @@ Sub Main
 	/call LoadNetbots
 	/call LoadCharacterConfigs
 	/call LoadDefaultPluginSettings
-	|/call LoadDefaultPluginSettings_mq2otd
+	/call LoadDefaultPluginSettings_mq2otd
 	/call LoadAliases
 	|/melee load
 	/echo
