@@ -111,6 +111,10 @@ Sub LoadDefaultPluginSettings
 	|/memi off
 	/beepontells off
 
+	|mapfilter
+	/mapfilter target
+	/mapfilter targetline show
+
 /return
 |----------------------------
 Sub LoadDefaultPluginSettings_mq2otd
