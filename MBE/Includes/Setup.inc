@@ -112,7 +112,7 @@ Sub LoadDefaultPluginSettings
 	/beepontells off
 
 	|mapfilter
-	/mapfilter target
+	/mapfilter target show
 	/mapfilter targetline show
 
 /return
